@@ -204,7 +204,7 @@ transaction deadline.
 
 ## Offline LP simulation
 
-`simulateLp` from `@jpydf/sdk` uses the same calculation as LP Lab. It accepts
+`simulateLp` from `@jpydf/sdk` estimates an LP position offline. It accepts
 seven positive decimal strings in human units, not token base units. The standalone bundle
 includes runnable MCP requests and input-unit documentation in its examples guide.
 `createJpydfLpSimulationModel` from `@jpydf/sdk/agent` exposes it as `lp.simulate`.

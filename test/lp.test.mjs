@@ -29,6 +29,25 @@ test("range exits and depegs underperform holding; fee break-even fills the gap"
     for (const value of Object.values(future)) if (typeof value === "number") assert.ok(Number.isFinite(value));
   }
 });
+test("asymmetric ranges match the continuous concentrated-liquidity formula", () => {
+  const plan = makePlan({ budget: "100000", fx: "150", spot: "150", lower: "140", upper: "180" });
+  const s = Math.sqrt(plan.spot), a = Math.sqrt(plan.lower), b = Math.sqrt(plan.upper);
+  const x = (b - s) / (s * b), y = s - a;
+  const liquidity = plan.budget / (x * plan.fx + y);
+  assert.ok(Math.abs(plan.usdc - liquidity * x) < .00001);
+  assert.ok(Math.abs(plan.jpydf - liquidity * y) < .001);
+  const futureS = Math.sqrt(155);
+  const expected = liquidity * (b - futureS) / (futureS * b) * 155 + liquidity * (futureS - a);
+  assert.ok(Math.abs(scenario(plan, 155, 1).value - expected) < .01);
+});
+test("a starting price outside the range deposits one side only", () => {
+  const below = simulateLp({ ...input, spotJpydfPerUsdc: "130" });
+  const above = simulateLp({ ...input, spotJpydfPerUsdc: "170" });
+  assert.equal(below.initial.jpydf.baseUnits, "0");
+  assert.ok(BigInt(below.initial.usdc.baseUnits) > 0n);
+  assert.equal(above.initial.usdc.baseUnits, "0");
+  assert.ok(BigInt(above.initial.jpydf.baseUnits) > 0n);
+});
 test("strict schemas reject missing, unknown, numeric, malformed and unbounded inputs", async () => {
   const model = createJpydfLpSimulationModel();
   const schema = model.operationCatalog[0].inputSchema;

@@ -1,4 +1,4 @@
-// Generated from frontend/df-shared/uniV4PositionMath.ts; do not edit.
+// Generated from packages/df-shared/uniV4PositionMath.ts; do not edit.
 const MIN_TICK = -887_272;
 const MAX_TICK = 887_272;
 const Q96 = 1n << 96n;

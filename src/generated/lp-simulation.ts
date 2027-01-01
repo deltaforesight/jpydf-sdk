@@ -1,4 +1,4 @@
-// Generated from frontend/df-shared/lp-simulation.ts; do not edit.
+// Generated from packages/df-shared/lp-simulation.ts; do not edit.
 import { formatUnits, parseUnits } from "viem";
 import { positionPrincipalAmounts, positionPrincipalDeltaAmounts, sqrtPriceX96AtTick } from "./uniV4PositionMath.js";
 

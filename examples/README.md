@@ -127,7 +127,7 @@ The budget limit is 1e12 yen, FX/range/spot limits are 1e6, and the future JPYdf
 price limit is 10 yen. Lower must be below upper; the implied future JPYdf/USDC
 ratio must be between 0.000001 and 1000000. Numbers and unknown fields are rejected.
 
-The shared LP Lab calculation assumes USDC=$1 and excludes fees, rewards, gas,
+The calculation assumes USDC=$1 and excludes fees, rewards, gas,
 and rebalancing. It returns initial token amounts, invested and unused yen,
 effective price range, and future value compared with holding the initial basket.
 Initial amounts include integer base-unit strings; future values are numeric
